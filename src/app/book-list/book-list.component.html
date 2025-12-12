@@ -1,0 +1,119 @@
+<div class="book-tracker">
+  <!-- Statistics Section -->
+  <div class="stats-container" *ngIf="stats">
+    <h2>Your Reading Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.totalBooks || 0 }}</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.completedBooks || 0 }}</div>
+        <div class="stat-label">Books Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.readingBooks || 0 }}</div>
+        <div class="stat-label">Currently Reading</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.totalPagesRead || 0 }}</div>
+        <div class="stat-label">Pages Read</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.wantToReadBooks || 0 }}</div>
+        <div class="stat-label">Want to Read</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.progressPercentage || 0 }}%</div>
+        <div class="stat-label">Overall Progress</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Books List Section -->
+  <h2>My Books Collection</h2>
+
+  <!-- Books Grid -->
+  <div class="books-grid" *ngIf="books.length > 0">
+    <div class="book-card" *ngFor="let book of books">
+      <!-- Book Cover -->
+      <div class="book-cover">
+        <img 
+          *ngIf="book.coverImage" 
+          [src]="book.coverImage" 
+          [alt]="book.title + ' cover'"
+          (error)="book.coverImage = undefined"
+        >
+        <div *ngIf="!book.coverImage">
+          📚
+        </div>
+      </div>
+
+      <!-- Book Info -->
+      <div class="book-info">
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span>Progress</span>
+            <span>{{ book.currentPage }} / {{ book.totalPages }} pages</span>
+          </div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill" 
+              [style.width.%]="(book.currentPage / book.totalPages) * 100">
+            </div>
+          </div>
+          <div class="progress-controls">
+            <input 
+              type="number" 
+              [value]="book.currentPage" 
+              (change)="updateProgress(book.id, $event)"
+              min="0" 
+              max="{{ book.totalPages }}"
+              placeholder="Current page"
+            >
+            <div class="percentage">
+              {{ (book.currentPage / book.totalPages * 100).toFixed(0) }}%
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Footer -->
+        <div class="book-footer">
+          <!-- Status Badge -->
+          <div 
+            class="status-badge" 
+            [class.status-want-to-read]="book.status === 'want-to-read'"
+            [class.status-reading]="book.status === 'reading'"
+            [class.status-completed]="book.status === 'completed'"
+          >
+            {{ getStatusText(book.status) }}
+          </div>
+
+          <!-- Actions -->
+          <div class="book-actions">
+            <div class="btn-rating" *ngIf="book.rating">
+              ⭐ {{ book.rating }}
+            </div>
+            <button 
+              class="btn-delete" 
+              (click)="deleteBook(book.id)"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="books.length === 0">
+    <div class="empty-icon">📚</div>
+    <h3>Your book collection is empty</h3>
+    <p>Start by adding your first book using the "Add Book" button above</p>
+  </div>
+</div>

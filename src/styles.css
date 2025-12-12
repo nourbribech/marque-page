@@ -1,0 +1,8 @@
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  background-color: #fbfaf6 !important; /* YOUR BACKGROUND COLOR */
+  overflow-x: hidden !important;
+}/* You can add global styles to this file, and also import other style files */

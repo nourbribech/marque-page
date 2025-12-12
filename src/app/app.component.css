@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Gowun+Batang&family=Sora:wght@100..800&display=swap');
+* {
+  box-sizing: border-box;
+  font-family:Gowun Batang ;
+}
+:host {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #fbfaf6; /* Match your background */
+}
+
+/* 2. Make container FULL VIEWPORT WIDTH */
+.app-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important; /* ← CRITICAL: Full viewport width */
+  min-height: 100vh;
+  background: #fbfaf6; /* Your color */
+  position: relative;
+}
+
+.app-container {
+  background: #fbfaf6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background: #fbfaf6;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h1 {
+  margin: 0;
+  color: black;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+
+
+.header-stats {
+  display: flex;
+  gap: 32px;
+}
+.btn-add{
+  background-color: #fbfaf6;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  
+}
+.header-stats .stat {
+  text-align: center;
+}
+
+.header-stats .number {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: black;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.header-stats .label {
+  font-size: 0.95rem;
+  color: black;
+  font-weight: 500;
+  
+  letter-spacing: 0.05em;
+}
+
+.shelf {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Main Layout */
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  width: 100%;
+}
+
+/* Section Headers */
+.section-header {
+  margin: 0 0 40px 0;
+}
+
+.section-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Sidebar */
+.sidebar {
+  margin-bottom: 64px;
+}
+/* Add to your existing app.component.css file */
+
+/* Dropdown Styles */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  z-index: 1000;
+  width: 350px; /* Adjust width as needed */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Ensure the add-book component fits in the dropdown */
+.dropdown-menu app-add-book {
+  display: block;
+}
+
+/* Adjust the add-book form for dropdown */
+.dropdown-menu .add-book-form {
+  margin: 0;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: none;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Make form smaller in dropdown */
+.dropdown-menu .add-book-form h2 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.dropdown-menu .form-group {
+  margin-bottom: 15px;
+}
+
+.dropdown-menu .form-group input {
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.dropdown-menu .btn-submit {
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.dropdown-menu .quick-add {
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.dropdown-menu .quick-add h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.dropdown-menu .example-books button {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+/* Dropdown animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Arrow for dropdown */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    margin-top: 0;
+  }
+  
+  .dropdown-menu::before {
+    display: none;
+  }
+}
+/* Content */
+.content {
+  width: 100%;
+}
+
+/* Footer */
+.app-footer {
+  background: #1a1a1a;
+  color: white;
+  padding: 64px 24px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 64px;
+}
+
+.footer-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+}
+
+.footer-section p,
+.footer-section a {
+  margin: 0 0 12px 0;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  text-decoration: none;
+  display: block;
+}
+
+.footer-section a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .header-stats {
+    gap: 24px;
+  }
+  
+  .header-stats .number {
+    font-size: 1.25rem;
+  }
+  
+  .header-stats .label {
+    font-size: 0.625rem;
+  }
+  
+  .hero-section {
+    padding: 60px 24px;
+  }
+  
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.125rem;
+  }
+  
+  .app-main {
+    padding: 48px 24px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

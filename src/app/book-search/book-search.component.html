@@ -1,0 +1,160 @@
+<div class="search-container">
+  <!-- Search Form -->
+  <div class="search-box">
+    <form [formGroup]="searchForm" (ngSubmit)="searchBooks()">
+      <div class="search-input-group">
+        <input 
+          type="text" 
+          formControlName="query" 
+          placeholder="Search for books by title, author, or subject..."
+          class="search-input"
+          (keyup.enter)="searchBooks()"
+        />
+        <button 
+          type="submit" 
+          class="search-btn"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="!isLoading">🔍 Search</span>
+          <span *ngIf="isLoading">Searching...</span>
+        </button>
+        <button 
+          type="button" 
+          class="clear-btn"
+          (click)="clearSearch()"
+        >
+          ✕ Clear
+        </button>
+      </div>
+      
+      <div class="search-options">
+        <div class="option-group">
+          <label for="searchType">Search by:</label>
+          <select 
+            id="searchType" 
+            formControlName="searchType"
+            class="search-select"
+          >
+            <option *ngFor="let type of searchTypes" [value]="type.value">
+              {{ type.label }}
+            </option>
+          </select>
+        </div>
+        
+        <div class="option-group">
+          <label for="maxResults">Results:</label>
+          <select 
+            id="maxResults" 
+            [(ngModel)]="maxResults"
+            [ngModelOptions]="{standalone: true}"
+            class="search-select"
+          >
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Searching books...</p>
+  </div>
+
+  <!-- Results Info -->
+  <div *ngIf="searchResults.length > 0" class="results-info">
+    Found {{ totalResults }} results (showing {{ calculateStartResult() }}-{{ calculateEndResult() }})
+  </div>
+
+  <!-- Search Results -->
+  <div class="search-results" *ngIf="searchResults.length > 0">
+    <div class="results-grid">
+      <div 
+        *ngFor="let book of searchResults" 
+        class="book-card"
+        (click)="selectBook(book)"
+      >
+        <div class="book-cover">
+          <img 
+            *ngIf="getThumbnail(book)" 
+            [src]="getThumbnail(book)" 
+            [alt]="book.volumeInfo.title"
+            (error)="onImageError($event)"
+          />
+          <div *ngIf="!getThumbnail(book)" class="no-cover">
+            📚
+          </div>
+        </div>
+        
+        <div class="book-info">
+          <h3 class="book-title">{{ book.volumeInfo.title || 'No Title' }}</h3>
+          <p class="book-author">
+            By {{ book.volumeInfo.authors?.join(', ') || 'Unknown Author' }}
+          </p>
+          <p class="book-meta">
+            {{ book.volumeInfo.publishedDate?.substring(0,4) || 'Unknown Year' }}
+            • {{ book.volumeInfo.pageCount || '?' }} pages
+          </p>
+          
+          <div class="book-actions">
+            <button class="add-btn" (click)="$event.stopPropagation(); selectBook(book)">
+              + Add to Collection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalResults > maxResults">
+      <button 
+        class="page-btn prev" 
+        (click)="onPageChange(-1)"
+        [disabled]="!hasPrevPage() || isLoading"
+      >
+        ← Previous
+      </button>
+      
+      <span class="page-info">
+        Page {{ currentPage + 1 }} of {{ getTotalPages() }}
+      </span>
+      
+      <button 
+        class="page-btn next" 
+        (click)="onPageChange(1)"
+        [disabled]="!hasNextPage() || isLoading"
+      >
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="searchResults.length === 0 && !isLoading && !errorMessage && searchForm.get('query')?.value" 
+       class="no-results">
+    <div class="no-results-content">
+      <div class="icon">🔍</div>
+      <h3>No books found</h3>
+      <p>Try a different search term or adjust your search filters.</p>
+    </div>
+  </div>
+
+  <!-- Initial State -->
+  <div *ngIf="searchResults.length === 0 && !isLoading && !errorMessage && !searchForm.get('query')?.value" 
+       class="initial-state">
+    <div class="initial-state-content">
+      <div class="icon">📚</div>
+      <h3>Search for Books</h3>
+      <p>Enter a title, author, or subject to find books to add to your collection.</p>
+      <p class="hint">Try searching for "Harry Potter", "Stephen King", or "JavaScript"</p>
+    </div>
+  </div>
+</div>

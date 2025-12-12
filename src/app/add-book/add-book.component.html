@@ -1,0 +1,73 @@
+<div class="add-book-form">
+  <h2>Add New Book</h2>
+  
+  <form (ngSubmit)="addBook()" #bookForm="ngForm">
+    <div class="form-group">
+      <label for="title">Book Title *</label>
+      <input 
+        type="text" 
+        id="title" 
+        [(ngModel)]="newBook.title" 
+        name="title"
+        placeholder="Enter book title"
+        required>
+    </div>
+    
+    <div class="form-group">
+      <label for="author">Author *</label>
+      <input 
+        type="text" 
+        id="author" 
+        [(ngModel)]="newBook.author" 
+        name="author"
+        placeholder="Enter author name"
+        required>
+    </div>
+    
+    <div class="form-group">
+      <label for="totalPages">Total Pages *</label>
+      <input 
+        type="number" 
+        id="totalPages" 
+        [(ngModel)]="newBook.totalPages" 
+        name="totalPages"
+        placeholder="Enter total pages"
+        min="1"
+        required>
+    </div>
+    
+    <div class="form-group">
+      <label for="coverImage">Cover Image URL (Optional)</label>
+      <input 
+        type="url" 
+        id="coverImage" 
+        [(ngModel)]="newBook.coverImage" 
+        name="coverImage"
+        placeholder="https://example.com/book-cover.jpg">
+      <small class="help-text">Paste a direct image URL</small>
+    </div>
+    
+    <button 
+      type="submit" 
+      class="btn-submit"
+      [disabled]="!newBook.title || !newBook.author || !newBook.totalPages">
+       Add to My Collection
+    </button>
+  </form>
+
+  <!-- Quick Add Examples -->
+  <div class="quick-add">
+    <h3>Quick Add Examples</h3>
+    <div class="example-books">
+      <button (click)="addExample('The Great Gatsby', 'F. Scott Fitzgerald', 180, 'https://m.media-amazon.com/images/I/71FTb9X6wsL._SL1500_.jpg')">
+        Add The Great Gatsby
+      </button>
+      <button (click)="addExample('1984', 'George Orwell', 328, 'https://m.media-amazon.com/images/I/71Nvk0na0VL._SL1500_.jpg')">
+        Add 1984
+      </button>
+      <button (click)="addExample('To Kill a Mockingbird', 'Harper Lee', 281)">
+        Add Mockingbird
+      </button>
+    </div>
+  </div>
+</div>
